@@ -1,0 +1,111 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+a {
+  color: #FFD700;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+/* ================ Navbar ================ */
+header {
+  background: #111;
+  padding: 15px 10%;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #FFD700;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: #fff;
+  padding: 8px 12px;
+  transition: 0.3s;
+}
+
+nav ul li a.active,
+nav ul li a:hover {
+  border-bottom: 2px solid #FFD700;
+}
+
+/* Hamburger (hidden on desktop) */
+.hamburger {
+  display: none;
+  font-size: 1.8rem;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 768px) {
+  nav ul {
+    display: none; 
+    flex-direction: column;
+    background: #111;
+    position: absolute;
+    top: 60px;
+    right: 10%;
+    padding: 15px;
+    width: 200px;
+    border-radius: 5px;
+  }
+
+  nav ul.active {
+    display: flex; /* show when active */
+  }
+
+  .hamburger {
+    display: block; /* show hamburger */
+    cursor: pointer;
+    color: white;
+  }
+}
+
+
+/* ======================footer======================== */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #111;
+  margin-top: 5px;
+  font-size: 0.9rem;
+}
+
+
+/* ===== Scroll Animations ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}

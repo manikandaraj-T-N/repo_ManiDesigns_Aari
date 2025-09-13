@@ -1,0 +1,175 @@
+/* ---------------- Root colors ---------------- */
+:root {
+  --brand:#B88E2F;   /* warm gold */
+  --brand-2:#2EC1AC; /* mint accent */
+  --danger:#E97171;
+  --ink:#161616;
+  --muted:#6b7280;
+  --bg:#fff9f1;      /* subtle cream */
+  --card:#ffffff;
+}
+
+/* ---------------- Global Reset ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+section {
+  padding: 2rem;
+}
+
+/* ---------------- Navigation bar ---------------- */
+.nav {
+  background: var(--card);
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+}
+
+/* Brand logo */
+.brand {
+  display: flex;
+  align-items: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.logo {
+  width:36px;
+  height:36px;
+  border-radius: 10px;
+  margin-right: 0.5rem;
+  background: linear-gradient(135deg, var(--brand), #f4d487);
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-weight:700;
+  box-shadow: 0 6px 16px rgba(184,142,47,0.35);
+}
+
+/* Menu links (desktop) */
+.menu {
+  display: flex;
+  align-items: center;
+}
+
+.menu a {
+  margin-left: 1.5rem;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  color: var(--brand);
+}
+
+/* Active link styling */
+.menu a.active {
+  position: relative;
+  color: var(--brand); /* gold */
+  font-weight: 600;
+}
+
+/* Add underline effect */
+.menu a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px; /* space below text */
+  width: 100%;
+  height: 2px;
+  background: var(--brand);
+  border-radius: 2px;
+}
+
+/* Contact button */
+.menu .chip {
+  background: #fff;
+  border: 1px solid var(--danger);
+  padding: 0.4rem 0.9rem;
+  border-radius: 10px;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.menu .chip:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* Hamburger (hidden on desktop) */
+.hamburger {
+  display: none;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: var(--card);
+    position: absolute;
+    top: 64px;
+    right: 1rem;
+    width: 220px;
+    padding: 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+
+    /* animation setup */
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+  }
+
+  .menu a {
+    margin: 0.7rem 1rem;
+    width: calc(100% - 2rem);
+  }
+
+  .menu.active {
+    max-height: 500px; /* enough to fit links */
+    opacity: 1;
+    padding: 1rem;
+  }
+}
+
+/* ---------------- Footer ---------------- */
+footer {
+  background: #000;
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}

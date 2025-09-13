@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - ManiDesigns</title>
+  <!-- css -->
+    <link rel="stylesheet" href="assets/css/index1.css">
+  <link rel="stylesheet" href="./assets/css/about.css">
+</head>
+<body>
+
+ <!-- Header -->
+  <header>
+    <nav>
+      <div class="logo">ManiDesign</div>
+       <!-- Hamburger Button -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle Menu">☰</button>
+      <ul id="menu">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li> <a href="about.html" class="active">About</a></li>
+        <li><a href="class.html">Class</a></li>
+        <li><a href="location.html">Location</a></li>
+        <li><a href="contact.html" >Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" class="fade-in">
+    <h2>About</h2>
+    <div class="about-container">
+      <div class="about-img">
+        <img src="assets/images/about/about.webp" alt="Founder">
+      </div>
+      <div class="about-content">
+        <h3>Welcome To Mani Designs</h3>
+        <p class="tagline">Handcrafted with Love, Woven with Passion</p>
+        <p>
+          Hello! I am Manikandaraj Natarajan, the proud founder of Mani Designs. 
+          My journey with Aari work has been one of love, dedication, and deep respect 
+          for this great art form.
+        </p>
+
+        <!-- Skills / Progress Bars -->
+        <div class="skills">
+          <p>PASSSION <span>85%</span></p>
+          <div class="progress"><div class="bar" style="width:85%"></div></div>
+
+          <p>EXPERIENCE <span>90%</span></p>
+          <div class="progress"><div class="bar" style="width:90%"></div></div>
+
+          <p>CUSTOMER SERVICE <span>95%</span></p>
+          <div class="progress"><div class="bar" style="width:95%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why We Are Different -->
+  <section id="different" class="fade-in">
+    <h2>WHY WE ARE DIFFERENT</h2>
+    <div class="different-container">
+      
+      <div class="different-box">
+        <img src="assets/images/design1.jpg" alt="Unique Design">
+        <h3>100% Unique Design</h3>
+        <p>
+          At Nangaya Designs, our creations are as unique as yours. 
+          We believe in the magic of individuality and let it inspire our work. 
+          Each design is a testament to our commitment to originality.
+        </p>
+      </div>
+
+      <div class="different-box">
+        <img src="assets/images/design2.jpg" alt="Customer Satisfaction">
+        <h3>Guaranteed Customer Satisfaction</h3>
+        <p>
+          Your satisfaction is our top priority. We pride ourselves on maintaining 
+          a unique combination of creativity and dedication, ensuring every design 
+          exceeds expectations.
+        </p>
+      </div>
+
+      <div class="different-box">
+        <img src="assets/images/design3.jpg" alt="Customization">
+        <h3>High Customization</h3>
+        <p>
+          We understand that everyone has unique tastes and preferences. 
+          That’s why we offer high levels of customization, bringing your ideas 
+          into reality with precision and care.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+<section id="choose" class="fade-in">
+  <div class="choose-container">
+    <div class="choose-text">
+      <h2>WHY CHOOSE US?</h2>
+      <h3>Weaving Wonders in Every Stitch</h3>
+      <p>
+        Over the years, I’ve mastered the techniques and beauty of Aari embroidery. 
+        It’s more than just a passion; it’s part of my identity.
+      </p>
+      <p>
+        My team and I, with more than 20 years of experience, work tirelessly 
+        to bring the magic of Aari work to life. Our mission goes beyond creating — 
+        it’s about sharing knowledge and inspiring others.
+      </p>
+      <p>
+        That’s why I offer Aari classes across Chennai. Each creation finds a new home, 
+        spreading beauty and joy.
+      </p>
+      <p>
+        At Nangaya Designs, we tell stories through stitches, making sure 
+        every thread carries meaning and elegance.
+      </p>
+
+      <!-- Contact Button -->
+      <a href="contact.html" class="btn">CONTACT US NOW »</a>
+    </div>
+
+    <!-- Image -->
+    <div class="choose-img">
+      <img src="assets/images/about/about.webp" alt="Why Choose Us">
+    </div>
+    </div>          
+  </div>
+</section>
+
+<footer>
+    <p>© 2025 ManiDesign. All rights reserved.</p>
+  </footer>
+
+<script src="./assets/js/index1.js"></script>
+
+
+<script>
+  const faders = document.querySelectorAll('.fade-in');
+
+  const appearOptions = {
+    threshold: 0.2
+  };
+
+  const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, appearOptions);
+
+  faders.forEach(fader => {
+    appearOnScroll.observe(fader);
+  });
+</script>
+
+</body>
+</html>
